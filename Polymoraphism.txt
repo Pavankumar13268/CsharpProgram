@@ -1,0 +1,106 @@
+﻿Polymorphism:
+----------------
+It allows you to invoke derived class methods through a base class reference during runtime.
+
+In the base class the method is declared virtual, and in the derived class we override the same method.
+
+The virtual keyword indicates, the method can be overridden can be overridden in any derived class.
+
+Example:
+
+using System;
+
+public class Employee
+{
+    public string Firstname ="FN";
+    public string Lastname="LN";
+
+    public virtual void PrintFullName()
+    {
+        Console.WriteLine(Firstname + " " + Lastname);
+
+    }
+}
+
+public class FullTimeEmployee : Employee
+{
+    public override void PrintFullName()
+    {
+        Console.WriteLine(Firstname + " " + Lastname + "- FULL TIME ");
+
+    }
+
+}
+
+public class PartTimeEmployee : Employee
+{
+
+    public override void PrintFullName()
+    {
+        Console.WriteLine(Firstname + " " + Lastname + "- PART TIME ");
+
+    }
+}
+
+public class TemporaryEmployee : Employee
+{
+    public override void PrintFullName()
+    {
+        Console.WriteLine(Firstname + " " + Lastname + "- TEMPORARY TIME ");
+
+    }
+
+}
+
+
+
+
+public class program
+{
+    public static void Main()
+    {
+        Employee[] emp = new Employee[4];
+        emp[0] = new Employee();
+        emp[1] = new FullTimeEmployee();
+        emp[2] = new PartTimeEmployee();
+        emp[3] = new TemporaryEmployee();
+
+        foreach (Employee e in emp)
+        {
+            e.PrintFullName();
+        }
+
+    }
+
+}
+
+
+
+// Output:      
+    // FN LN
+    //FN LN- FULL TIME 
+    // FN LN- PART TIME
+   // FN LN- TEMPORARY TIME
+
+   Method OverLoading:
+   -----------------
+   Method overloading allows a class to have multiple methods withe the same name
+ but, with a different signature.So in C# method overloading  based on the number, type(int,float,etc)
+ and kidn of parameters(value,ref and out) of parameters.
+
+ The signature of a method consists of the name of the method and the type, kind and  the mumber of 
+ its formal parameters.
+
+ The signature of a method does not include the return type and the params modifier.
+ so it not possible to overload a function, just based on the return type or params modifier.
+
+
+
+   differences between method overriding and method hiding:
+   ----------------------------------------------------------
+   In method overriding a base class reference variable pointing to a child class object, 
+   will invoke the overridden method of the child class.
+
+
+   In method hiding a base class reference variable pointing to a child class object,
+   will invoke the hidden method of the base class.

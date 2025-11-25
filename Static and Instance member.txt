@@ -1,0 +1,91 @@
+﻿Static and Instance members:
+-----------------------------
+
+//access modifieers are not allowed on static constructors
+
+//1. When a class member includes a static modifier , the member is called as static member.
+// when no static member modifier is present the member is called as non static member or instance member.
+
+//2. Static members are invoked using class name, where as instance members are invoked using instances(objects) of the class.
+
+//3. static construcors are used to initalize staic fields in a class.
+
+//4. Static constructor is called only once, no matter how many instances you create.
+
+//5. Static constructor are called before instance constructor.
+
+
+using System;
+//Static and Instance members topic
+
+//step 1
+//class Circle
+//{
+//    float _PI = 3.141F;
+//    int _Radius;
+//    public Circle(int radius)
+//    {
+//        this._Radius = radius;
+//    }
+
+//    public float CalculateArea()
+//    {
+//        return this._PI* this._Radius * this._Radius;
+//    }
+//}
+
+//class program
+//{
+//    public static void Main()
+//    {
+//       Circle c1 = new Circle(1);
+//       float Area1=  c1.CalculateArea();
+//        Console.WriteLine("Area ={0}",Area1);
+
+//        Circle c2 = new Circle(2);
+//        float Area2 = c2.CalculateArea();
+//        Console.WriteLine("Area ={0}", Area2);
+//    }
+
+//}
+
+
+//step 2 using static keyword on a field.
+
+
+//class Circle
+//{
+//   static float _PI ;
+//    int _Radius;
+
+
+//    static Circle()
+//    {
+//        Circle._PI = 3.141F;
+//    }
+//    public Circle(int radius)
+//    {
+//        this._Radius = radius;
+//    }
+
+//    public float CalculateArea()
+//    {
+//        return Circle._PI * this._Radius * this._Radius;
+//    }
+//}
+
+//class program
+//{
+//    public static void Main()
+//    {
+//        Circle c1 = new Circle(1);
+//        float Area1 = c1.CalculateArea();
+//        Console.WriteLine("Area ={0}", Area1);
+
+//        Circle c2 = new Circle(2);
+//        float Area2 = c2.CalculateArea();
+//        Console.WriteLine("Area ={0}", Area2);
+//    }
+
+//}
+

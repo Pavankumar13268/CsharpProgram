@@ -1,0 +1,196 @@
+﻿Interface:
+-------------
+We create interfaces using interface keyword, justlike calsses interfaces also contains 
+properties, metods, delegates, events, but only declarations and no implementations
+
+It is a compile time error to provide implementations for any interface members.
+
+Interface members are public by default, and they don't allow explicit access modifiers.
+
+Interfaces connot contain fields.
+
+A class or  a struct can inherit from more than one interface at the same time, but where as, aclass
+canot inherit from more than once class at the same time.
+
+Interfaces can ingerit from other interfaces. A class that inherits this interface must provide
+implementations for all interface memvers in the entire interface inheritance chain.
+
+
+We cannot create an instance of an interface, but an interface reference variable can point to a 
+derived class object.
+
+
+
+Example 1:
+
+public interface ICustomer1
+{
+    void printCustomer();
+}
+
+public interface ICustomer2
+{
+    void printCustomer2();
+}
+
+class Customer : ICustomer1, ICustomer2
+{
+    public void printCustomer()
+    {
+        System.Console.WriteLine("ICustomer1 implementation");
+    }
+    public void printCustomer2()
+    {
+        System.Console.WriteLine("ICustomer2 implementation");
+    }
+}
+
+
+
+public class program
+{
+    public static void Main()
+    {
+      
+        Customer c = new Customer();
+        c.printCustomer();
+        c.printCustomer2();
+    }
+
+}
+
+
+
+
+Example 2:   Explicit Interface Implementation
+using System;
+
+
+interface I1
+{
+    void InterfaceMethod();
+}
+interface I2
+{
+    void InterfaceMethod();
+}
+
+
+
+public class program : I1,I2
+{
+    public void InterfaceMethod()
+    {
+        Console.WriteLine("Interface Method Implementation");
+    }
+
+
+    public static void Main()
+    {
+      program obj = new program();
+        ((I1)obj).InterfaceMethod();
+        ((I2)obj).InterfaceMethod();
+    }
+
+}
+
+
+
+
+Example 3: Default and Explicit Interface Implementation in class
+
+using System;
+
+
+interface I1
+{
+    void InterfaceMethod();
+}
+interface I2
+{
+    void InterfaceMethod();
+}
+
+
+
+public class program : I1,I2
+{
+    public void InterfaceMethod()
+    {
+        Console.WriteLine("Interface Method1 Implementation");
+    }
+     void I2.InterfaceMethod()
+    {
+        Console.WriteLine("Interface Method2 Implementation");
+    }
+
+    public static void Main()
+    {
+      program obj = new program();
+       obj.InterfaceMethod();
+        ((I2)obj).InterfaceMethod();
+    }
+
+}
+
+
+
+--------------------------------------------------------------
+
+Abstract Class:
+----------------
+The abstract keyword is used to create abstract classes.
+
+An abstract class is incomplete and hence cannot be instantiated.
+
+An abstract class can only be used as base class.
+ 
+ An abstract class cannot be sealed.
+
+ An abstract class may contain abstract members ( methods, properties, indexers, events) that do not have mandatory)
+
+ A non-abstract class derived from an abastract class must provide implementations 
+ for all inherited abstract members.
+
+
+ Example 1:
+ using System;
+
+
+public abstract class Customer
+{
+    public abstract void Print();
+}
+
+public class program : Customer
+{
+    public override void Print()
+    {
+        Console.WriteLine("Print Method");
+    }
+
+
+    public static void Main()
+    {
+        Customer cust = new program();
+        cust.Print();
+
+    }
+
+}
+
+
+Interface vs Abstract Class:
+
+Abstract classes can have implementations for some of its members, whereas interfaces cannot have any implementations.
+
+interfaces cnnot have fields, whereas abstract classes can have fields.
+
+An Inerface can inherit from anothr interface only and cannot inherit from an abstract class
+, whereas an abstract class can inherit from another class (abstract or non-abstract)
+
+A class can implement multiple interfaces at the same time, where as a class cannot inherit from multiple clases at the same time.
+
+Abstract class members can have access modifiers like public, private, protected, internal, whereas interface members are public by default and do not allow access modifiers.
+
+

@@ -1,0 +1,179 @@
+﻿Inheritance in C#:
+----------------
+//1.Inheritance is one of the primary pillars of opps.
+//2. It allows code reuse and code reuse can reduce time and errors.
+//3. C# supports only single class inheritance.
+//4. C# supports multiple interface inheritance
+//5. child class is a specialization of base class.
+//6. Base classes are automatically instantiated before derived classes.
+//7. Parent class constructor executes before child class constructor.
+
+
+//Example :1
+
+public class Employee
+{
+    public string Firstname;
+    public string Lastname;
+    public string Email;
+
+    public void PrintFullName()
+    {
+        Console.WriteLine(Firstname + " " + Lastname);
+
+    }
+}
+
+public class FullTimeEmployee : Employee
+{
+    public float YearlySal;
+
+}
+
+public class PartTimeEmployee : Employee
+{
+    public float HourlySal;
+
+}
+
+
+public class program
+{
+    public static void Main()
+    {
+        FullTimeEmployee fte = new FullTimeEmployee();
+        fte.Firstname = "pavan";
+        fte.Lastname = "kumar";
+        fte.YearlySal = 30;
+        fte.PrintFullName();
+
+        PartTimeEmployee part = new PartTimeEmployee();
+        part.Firstname = "raj";
+        part.Lastname = "kumar";
+        part.HourlySal = 10;
+        part.PrintFullName();
+    }
+    
+}
+
+
+
+
+//Example:2
+
+
+public class ParentClass
+{
+    public ParentClass()  
+    {
+        Console.WriteLine("Parent class constructor called");
+    }
+
+    public ParentClass( string Message)
+    {
+        Console.WriteLine(Message);
+    }
+}
+
+public class ChildClass : ParentClass
+{
+
+    //first call parent class constructor and then call child class without parameter constructor
+    public ChildClass() 
+    {
+        Console.WriteLine("Child class constructor called");
+    }
+
+
+    //if using parameter constructor in parent class 
+    //public ChildClass() : base("Derived class controlling Parent class")
+    //{
+    //    Console.WriteLine("Child class constructor called");
+    //}
+}
+
+
+
+
+public class program
+{
+    public static void Main()
+    {
+       ChildClass childClass = new ChildClass();
+    }
+    
+}
+
+
+
+
+
+
+
+
+////----------------------------------Method Hiding --------------------------------------
+
+// Different ways to invoke a hidden base class member from derived class
+// use base keywork
+// cast child type to parent type and invoke the hidden member. 
+
+public class Employee
+{
+    public string Firstname;
+    public string Lastname;
+
+    public void PrintFullName()
+    {
+        Console.WriteLine(Firstname + " " + Lastname);
+
+    }
+}
+
+public class FullTimeEmployee : Employee
+{
+    //base class method hide before calling child class method we can use new keyword in child class method.
+    public new void PrintFullName()
+    {
+        Console.WriteLine(Firstname + " " + Lastname + "- contractor ");
+
+    }
+
+}
+
+public class PartTimeEmployee : Employee
+{
+    
+
+}
+
+
+public class program
+{
+    public static void Main()
+    {
+        FullTimeEmployee fte = new FullTimeEmployee();
+        fte.Firstname = "pavan";
+        fte.Lastname = "kumar";
+        //method 1 calling hiding the base class method by using typecasting
+       ((Employee) fte).PrintFullName();
+
+        //method 2 
+        Employee fte1 = new FullTimeEmployee();
+        fte1.Firstname = "Pavan";
+        fte1.Lastname = "kumar";
+        fte1.PrintFullName();
+        
+        //note : parent class reference variable can point to child class object
+          //   whereas a child class reference variable can not point to parent class object.
+
+
+        PartTimeEmployee part = new PartTimeEmployee();
+        part.Firstname = "raj";
+        part.Lastname = "kumar";
+        part.PrintFullName();
+    }
+
+}
+
+
+

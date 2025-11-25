@@ -1,0 +1,14 @@
+E:\programPraticise\programPraticise\bin\Debug\net8.0\programPraticise.exe
+E:\programPraticise\programPraticise\bin\Debug\net8.0\programPraticise.deps.json
+E:\programPraticise\programPraticise\bin\Debug\net8.0\programPraticise.runtimeconfig.json
+E:\programPraticise\programPraticise\bin\Debug\net8.0\programPraticise.dll
+E:\programPraticise\programPraticise\bin\Debug\net8.0\programPraticise.pdb
+E:\programPraticise\programPraticise\obj\Debug\net8.0\programPraticise.GeneratedMSBuildEditorConfig.editorconfig
+E:\programPraticise\programPraticise\obj\Debug\net8.0\programPraticise.AssemblyInfoInputs.cache
+E:\programPraticise\programPraticise\obj\Debug\net8.0\programPraticise.AssemblyInfo.cs
+E:\programPraticise\programPraticise\obj\Debug\net8.0\programPraticise.csproj.CoreCompileInputs.cache
+E:\programPraticise\programPraticise\obj\Debug\net8.0\programPraticise.dll
+E:\programPraticise\programPraticise\obj\Debug\net8.0\refint\programPraticise.dll
+E:\programPraticise\programPraticise\obj\Debug\net8.0\programPraticise.pdb
+E:\programPraticise\programPraticise\obj\Debug\net8.0\programPraticise.genruntimeconfig.cache
+E:\programPraticise\programPraticise\obj\Debug\net8.0\ref\programPraticise.dll
